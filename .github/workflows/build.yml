@@ -29,5 +29,15 @@ jobs:
     - name: Build TypeScript
       run: npm run build
     
-    - name: Check for build output
-      run: ls -la dist/
+    - name: Verify build completed successfully
+      run: |
+        if [ ! -d "dist" ]; then
+          echo "Error: dist directory not created"
+          exit 1
+        fi
+        if [ ! -f "dist/server.js" ]; then
+          echo "Error: dist/server.js not found"
+          exit 1
+        fi
+        echo "Build completed successfully"
+        ls -la dist/
