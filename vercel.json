@@ -2,8 +2,8 @@
   "version": 2,
   "builds": [
     {
-      "src": "api/index.py",
-      "use": "@vercel/python"
+      "src": "dist/server.js",
+      "use": "@vercel/node"
     }
   ],
   "routes": [
@@ -13,10 +13,10 @@
     },
     {
       "src": "/(.*)",
-      "dest": "api/index.py"
+      "dest": "/dist/server.js"
     }
   ],
   "env": {
-    "PYTHON_VERSION": "3.9"
+    "NODE_ENV": "production"
   }
 }
