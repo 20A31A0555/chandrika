@@ -2,7 +2,7 @@
   "version": 2,
   "builds": [
     {
-      "src": "package.json",
+      "src": "api/index.ts",
       "use": "@vercel/node"
     }
   ],
@@ -12,8 +12,26 @@
       "dest": "/static/$1"
     },
     {
+      "src": "/css/(.*)",
+      "dest": "/static/css/$1"
+    },
+    {
+      "src": "/js/(.*)",
+      "dest": "/static/js/$1"
+    },
+    {
+      "src": "/invoices/(.*)",
+      "dest": "/invoices/$1"
+    },
+    {
       "src": "/(.*)",
-      "dest": "/dist/server.js"
+      "dest": "/api/index.ts"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.ts"
     }
   ]
 }

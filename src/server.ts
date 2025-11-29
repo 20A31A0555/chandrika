@@ -106,17 +106,20 @@ app.get('/health', (req, res) => {
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-// Start server
-const PORT = config.server.port;
-const HOST = config.server.host;
-
-app.listen(PORT, () => {
-  console.log('='.repeat(50));
-  console.log(`🚀 Server is running!`);
-  console.log(`📍 Environment: ${config.server.env}`);
-  console.log(`🌐 URL: http://${HOST}:${PORT}`);
-  console.log(`🏢 Company: ${config.company.name}`);
-  console.log('='.repeat(50));
-});
-
+// Export the app for serverless deployment (Vercel)
 export default app;
+
+// Start server only in development (not on Vercel)
+if (process.env.NODE_ENV !== 'production' || process.env.VERCEL !== '1') {
+  const PORT = config.server.port;
+  const HOST = config.server.host;
+
+  app.listen(PORT, () => {
+    console.log('='.repeat(50));
+    console.log(`🚀 Server is running!`);
+    console.log(`📍 Environment: ${config.server.env}`);
+    console.log(`🌐 URL: http://${HOST}:${PORT}`);
+    console.log(`🏢 Company: ${config.company.name}`);
+    console.log('='.repeat(50));
+  });
+}
